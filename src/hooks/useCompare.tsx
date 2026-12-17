@@ -10,7 +10,7 @@ export function CompareProvider({ children }: { children: ReactNode }) {
   const [slugs, setSlugs] = useState<string[]>(() => {
     try { return JSON.parse(localStorage.getItem(KEY) ?? '[]') } catch { return [] }
   })
-  useEffect(() => localStorage.setItem(KEY, JSON.stringify(slugs)), [slugs])
+  useEffect(() => { localStorage.setItem(KEY, JSON.stringify(slugs)) }, [slugs])
   const value: Ctx = {
     slugs,
     add: (s) => setSlugs((p) => (p.includes(s) || p.length >= MAX_COMPARE ? p : [...p, s])),
