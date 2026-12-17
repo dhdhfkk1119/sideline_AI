@@ -1,11 +1,13 @@
 import { useEffect, useState } from 'react'
 import { Link, NavLink, useLocation } from 'react-router-dom'
-import { Menu, Search, X } from 'lucide-react'
+import { Columns2, Menu, Search, X } from 'lucide-react'
+import { useCompare } from '../../hooks/useCompare'
 import { NAV_ITEMS, SITE_NAME } from '../../data/site'
 
 export default function Header() {
   const [open, setOpen] = useState(false)
   const { pathname } = useLocation()
+  const { slugs } = useCompare()
   useEffect(() => setOpen(false), [pathname])
 
   const link = ({ isActive }: { isActive: boolean }) =>
@@ -28,6 +30,10 @@ export default function Header() {
         <div className="flex items-center gap-1">
           <Link to="/search" aria-label="검색" className="grid h-11 w-11 place-items-center rounded-lg text-muted hover:bg-bg hover:text-ink">
             <Search size={20} />
+          </Link>
+          <Link to="/compare" aria-label="상품 비교" className="relative grid h-11 w-11 place-items-center rounded-lg text-muted hover:bg-bg hover:text-ink">
+            <Columns2 size={20} />
+            {slugs.length > 0 && <span className="absolute right-1 top-1 grid h-4 min-w-4 place-items-center rounded-full bg-primary px-1 text-[10px] text-white">{slugs.length}</span>}
           </Link>
           <button
             type="button"

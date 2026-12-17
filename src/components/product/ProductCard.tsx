@@ -1,5 +1,6 @@
 import { Link } from 'react-router-dom'
 import type { Product } from '../../types'
+import CompareButton from './CompareButton'
 
 export default function ProductCard({ product }: { product: Product }) {
   return (
@@ -18,9 +19,9 @@ export default function ProductCard({ product }: { product: Product }) {
             {product.price.toLocaleString()}원 <span className="text-xs font-normal text-muted">({product.priceCheckedAt} 확인, 변동 가능)</span>
           </p>
         )}
-        <Link to={`/product/${product.slug}`} className="mt-4 rounded-lg bg-accent px-4 py-3 text-center text-sm font-medium text-white hover:bg-primary">
+        <div className="mt-4 grid gap-2"><Link to={`/product/${product.slug}`} className="rounded-lg bg-accent px-4 py-3 text-center text-sm font-medium text-white hover:bg-primary">
           상세 보기
-        </Link>
+        </Link><CompareButton slug={product.slug} /></div>
       </div>
     </article>
   )

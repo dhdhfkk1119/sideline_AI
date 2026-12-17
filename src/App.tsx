@@ -13,10 +13,12 @@ import TermsPage from './pages/TermsPage'
 import ContactPage from './pages/ContactPage'
 import DisclosurePage from './pages/DisclosurePage'
 import NotFoundPage from './pages/NotFoundPage'
+import { CompareProvider } from './hooks/useCompare'
 
 export default function App() {
   return (
     <BrowserRouter>
+      <CompareProvider>
       <Routes>
         <Route element={<MainLayout />}>
           <Route index element={<HomePage />} />
@@ -34,6 +36,7 @@ export default function App() {
           <Route path="*" element={<NotFoundPage />} />
         </Route>
       </Routes>
+    </CompareProvider>
     </BrowserRouter>
   )
 }
