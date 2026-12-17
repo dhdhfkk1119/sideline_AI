@@ -2,7 +2,7 @@ import { Link } from 'react-router-dom'
 import { Keyboard, Mouse, Monitor } from 'lucide-react'
 import { categories } from '../data/categories'
 import { publishedProducts } from '../data/products'
-import { guides } from '../data/guides'
+import { publishedGuides } from '../data/guides'
 import CategoryCard from '../components/category/CategoryCard'
 import ProductCard from '../components/product/ProductCard'
 import GuideCard from '../components/guide/GuideCard'
@@ -55,7 +55,7 @@ export default function HomePage() {
       <section>
         <SectionHeading title="최신 구매 가이드" desc="구매 전에 알아두면 좋은 기본 지식." />
         <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
-          {guides.map((g) => <GuideCard key={g.slug} guide={g} />)}
+          {publishedGuides().slice(0, 4).map((g) => <GuideCard key={g.slug} guide={g} />)}
         </div>
       </section>
 

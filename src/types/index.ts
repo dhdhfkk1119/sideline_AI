@@ -29,14 +29,19 @@ export interface Product {
   isSample?: boolean
 }
 
-export interface GuideMeta {
+export interface Guide {
   slug: string
   title: string
   summary: string
   category: string
-  publishedAt?: string
-  updatedAt?: string
+  publishedAt: string
+  updatedAt: string
+  /** 공유 시 대표 이미지(선택). public 기준 경로 또는 절대 URL */
   ogImage?: string
-  relatedProducts?: string[]
+  relatedProducts: string[]
   isPublished: boolean
+  /** Markdown 본문 */
+  body: string
 }
+
+export interface TocItem { id: string; text: string; depth: 2 | 3 }

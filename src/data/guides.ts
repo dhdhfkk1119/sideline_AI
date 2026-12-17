@@ -1,10 +1,35 @@
-import type { GuideMeta } from '../types'
+import type { Guide } from '../types'
 
-// 본문은 Phase 4에서 src/content/guides/*.md 로 작성한다.
-// 본문이 준비되기 전까지 isPublished=false 로 둔다.
-export const guides: GuideMeta[] = [
-  { slug: 'mechanical-keyboard-first-buy', title: '기계식 키보드 처음 구매할 때 알아야 할 것', summary: '스위치, 배열, 연결 방식의 기본 개념', category: 'keyboard', isPublished: false },
-  { slug: 'wireless-vs-wired-mouse', title: '무선 마우스와 유선 마우스 차이', summary: '지연, 배터리, 무게를 기준으로 비교', category: 'mouse', isPublished: false },
-  { slug: 'monitor-60hz-vs-144hz', title: '모니터 주사율 60Hz와 144Hz 차이', summary: '주사율이 체감에 미치는 영향과 선택 기준', category: 'monitor', isPublished: false },
-  { slug: 'gaming-keyboard-criteria', title: '게이밍 키보드 선택 기준', summary: '스위치, 폴링레이트, 키 구성 확인 포인트', category: 'keyboard', isPublished: false },
-]
+// src/content/guides/*.md 를 빌드 시점에 읽어온다. 파일을 추가/수정한 뒤 GitHub에 push하면 Vercel이 자동 배포한다.
+// 파일 상단 frontmatter: title, summary, category, publishedAt, updatedAt, ogImage, relatedProducts(쉼표 구분), published
+const files = import.meta.glob('../content/guides/*.md', { query: '?raw', import: 'default', eager: true }) as Record<string, string>
+
+function parse(path: string, raw: string): Guide {
+  const m = raw.replace(/\r\n/g, '\n').match(/^---\n([\s\S]*?)\n---\n?([\s\S]*)$/)
+  const meta: Record<string, string> = {}
+  m?.[1].split('\n').forEach((line) => {
+    const i = line.indexOf(':')
+    if (i > 0) meta[line.slice(0, i).trim()] = line.slice(i + 1).trim()
+  })
+  const slug = path.split('/').pop()!.replace(/\.md$/, '')
+  return {
+    slug,
+    title: meta.title ?? slug,
+    summary: meta.summary ?? '',
+    category: meta.category ?? '',
+    publishedAt: meta.publishedAt ?? '',
+    updatedAt: meta.updatedAt ?? meta.publishedAt ?? '',
+    ogImage: meta.ogImage || undefined,
+    relatedProducts: meta.relatedProducts ? meta.relatedProducts.split(',').map((s) => s.trim()).filter(Boolean) : [],
+    // 명시적으로 true 일 때만 공개한다 (AI 초안은 published: false 로 저장)
+    isPublished: meta.published === 'true',
+    body: m?.[2] ?? '',
+  }
+}
+
+export const guides: Guide[] = Object.entries(files)
+  .map(([p, raw]) => parse(p, raw))
+  .sort((a, b) => b.publishedAt.localeCompare(a.publishedAt))
+
+export const publishedGuides = () => guides.filter((g) => g.isPublished)
+export const getGuide = (slug: string) => publishedGuides().find((g) => g.slug === slug)
