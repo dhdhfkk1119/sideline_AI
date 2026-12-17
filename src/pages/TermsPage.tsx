@@ -1,5 +1,30 @@
-import PlaceholderPage from '../components/common/PlaceholderPage'
+import { Link } from 'react-router-dom'
+import LegalPage from '../components/common/LegalPage'
+import { LEGAL_UPDATED_AT } from '../data/site'
 
 export default function TermsPage() {
-  return <PlaceholderPage title="이용약관" />
+  return (
+    <LegalPage title="이용약관" path="/terms" updatedAt={LEGAL_UPDATED_AT} desc="오늘의 테크픽 이용약관">
+      <h2>1. 목적</h2>
+      <p>이 약관은 오늘의 테크픽(이하 "사이트")이 제공하는 정보 서비스의 이용 조건을 정합니다.</p>
+
+      <h2>2. 정보 제공 목적</h2>
+      <p>사이트는 PC 주변기기에 관한 정보를 제공하며, 상품을 직접 판매하지 않습니다. 구매는 쿠팡 등 외부 판매처에서 이루어지며 거래의 당사자는 해당 판매처와 이용자입니다.</p>
+
+      <h2>3. 콘텐츠 이용 조건</h2>
+      <p>사이트의 글과 구성은 운영자에게 권리가 있습니다. 개인적인 이용과 링크 공유는 자유롭게 할 수 있으나, 사전 동의 없는 무단 복제, 배포, 상업적 이용은 허용하지 않습니다.</p>
+
+      <h2>4. 외부 링크</h2>
+      <p>사이트에는 쿠팡 파트너스 제휴 링크를 포함한 외부 링크가 있습니다. 링크를 통해 구매가 발생하면 운영자가 수수료를 받을 수 있습니다(<Link to="/disclosure">제휴 마케팅 고지</Link>). 외부 사이트의 내용과 정책은 사이트가 통제하지 않습니다.</p>
+
+      <h2>5. 정보의 정확성과 변경 가능성</h2>
+      <p>사이트는 확인된 정보를 정리해 제공하려 노력하지만, 가격, 사양, 재고, 판매 조건은 수시로 변경될 수 있으며 사이트의 정보가 최신이 아닐 수 있습니다. 구매 전 판매처에서 직접 확인해 주세요.</p>
+
+      <h2>6. 책임의 제한</h2>
+      <p>사이트의 정보는 구매 판단을 돕기 위한 참고 자료입니다. 정보를 이용해 내린 결정과 그 결과에 대한 책임은 이용자에게 있으며, 사이트는 관련 법령이 허용하는 범위에서 책임을 지지 않습니다. 다만 운영자의 고의 또는 중대한 과실로 인한 경우는 예외로 합니다.</p>
+
+      <h2>7. 약관의 변경</h2>
+      <p>약관이 변경되면 사이트에 공지하며 최종 수정일을 갱신합니다.</p>
+    </LegalPage>
+  )
 }

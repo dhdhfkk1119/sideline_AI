@@ -19,3 +19,8 @@ export const FOOTER_ITEMS: NavItem[] = [
   { label: '문의하기', to: '/contact' },
   { label: '제휴 마케팅 고지', to: '/disclosure' },
 ]
+
+/** 문의 이메일. .env / Vercel 환경변수 VITE_CONTACT_EMAIL 에 설정한다. 비어 있으면 화면에 "준비 중"으로 표시한다. */
+export const CONTACT_EMAIL = ((import.meta.env.VITE_CONTACT_EMAIL as string | undefined) ?? '').trim()
+
+export const LEGAL_UPDATED_AT = '2026-12-17'
