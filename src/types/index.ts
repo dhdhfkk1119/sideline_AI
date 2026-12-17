@@ -1,4 +1,4 @@
-export type CategoryGroup = 'pc' | 'food'
+export type CategoryGroup = 'pc' | 'food' | 'life'
 
 export interface Category {
   group: CategoryGroup

@@ -4,7 +4,6 @@ summary: 스위치, 배열, 연결 방식의 기본 개념
 category: keyboard
 publishedAt: 2026-12-17
 updatedAt: 2026-12-17
-relatedProducts: sample-keyboard-a
 published: true
 ---
 

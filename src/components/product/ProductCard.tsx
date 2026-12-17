@@ -6,7 +6,9 @@ export default function ProductCard({ product }: { product: Product }) {
   return (
     <article className="flex flex-col overflow-hidden rounded-2xl border border-line bg-surface">
       <div className="aspect-[4/3] bg-bg">
-        {product.image && <img src={product.image} alt={product.name} loading="lazy" className="h-full w-full object-contain" />}
+        {product.image
+          ? <img src={product.image} alt={product.name} loading="lazy" className="h-full w-full object-contain" />
+          : <div className="grid h-full place-items-center text-sm text-muted">이미지 준비 중</div>}
       </div>
       <div className="flex flex-1 flex-col p-4">
         {product.isSample && <span className="mb-2 w-fit rounded bg-amber-100 px-2 py-0.5 text-xs font-medium text-amber-800">샘플 데이터</span>}

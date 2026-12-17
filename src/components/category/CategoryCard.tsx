@@ -1,8 +1,8 @@
 import { Link } from 'react-router-dom'
-import { Keyboard, Mouse, Monitor, Headphones, Square, Package, ArrowRight, Snowflake, CookingPot, Droplets, Milk, Drumstick } from 'lucide-react'
+import { Keyboard, Mouse, Monitor, Headphones, Square, Package, ArrowRight, Snowflake, CookingPot, Droplets, Milk, Drumstick, Fish, Footprints } from 'lucide-react'
 import type { Category } from '../../types'
 
-const icons = { keyboard: Keyboard, mouse: Mouse, monitor: Monitor, headset: Headphones, mousepad: Square, accessories: Package, 'frozen-food': Snowflake, 'meal-kit': CookingPot, water: Droplets, milk: Milk, 'chicken-breast': Drumstick }
+const icons = { keyboard: Keyboard, mouse: Mouse, monitor: Monitor, headset: Headphones, mousepad: Square, accessories: Package, 'frozen-food': Snowflake, 'meal-kit': CookingPot, water: Droplets, milk: Milk, 'chicken-breast': Drumstick, 'fresh-food': Fish, fashion: Footprints }
 
 export default function CategoryCard({ category }: { category: Category }) {
   const Icon = icons[category.slug as keyof typeof icons] ?? Package

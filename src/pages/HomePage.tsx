@@ -31,7 +31,7 @@ export default function HomePage() {
 
       <section>
         <SectionHeading title="인기 카테고리" desc="관심 있는 분야부터 살펴보세요." />
-        {(['pc', 'food'] as const).map((g) => (
+        {(['pc', 'food', 'life'] as const).map((g) => (
           <div key={g} className="mb-8">
             <h3 className="mb-3 text-sm font-bold text-muted">{GROUP_LABELS[g]}</h3>
             <div className="grid grid-cols-2 gap-4 md:grid-cols-3">

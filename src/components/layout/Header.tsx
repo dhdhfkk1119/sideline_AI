@@ -6,7 +6,7 @@ import { SITE_NAME } from '../../data/site'
 import { GROUP_LABELS, categoriesByGroup } from '../../data/categories'
 import type { CategoryGroup } from '../../types'
 
-const GROUPS: CategoryGroup[] = ['pc', 'food']
+const GROUPS: CategoryGroup[] = ['pc', 'food', 'life']
 
 export default function Header() {
   const [open, setOpen] = useState(false)
