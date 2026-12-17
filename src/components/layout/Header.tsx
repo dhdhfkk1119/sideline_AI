@@ -1,8 +1,12 @@
 import { useEffect, useState } from 'react'
 import { Link, NavLink, useLocation } from 'react-router-dom'
-import { Columns2, Menu, Search, X } from 'lucide-react'
+import { ChevronDown, Columns2, Menu, Search, X } from 'lucide-react'
 import { useCompare } from '../../hooks/useCompare'
-import { NAV_ITEMS, SITE_NAME } from '../../data/site'
+import { SITE_NAME } from '../../data/site'
+import { GROUP_LABELS, categoriesByGroup } from '../../data/categories'
+import type { CategoryGroup } from '../../types'
+
+const GROUPS: CategoryGroup[] = ['pc', 'food']
 
 export default function Header() {
   const [open, setOpen] = useState(false)
@@ -11,9 +15,7 @@ export default function Header() {
   useEffect(() => { setOpen(false) }, [pathname])
 
   const link = ({ isActive }: { isActive: boolean }) =>
-    `rounded-lg px-3 py-2 text-sm font-medium transition-colors ${
-      isActive ? 'text-primary' : 'text-muted hover:text-ink'
-    }`
+    `rounded-lg px-3 py-2 text-sm font-medium transition-colors ${isActive ? 'text-primary' : 'text-muted hover:text-ink'}`
 
   return (
     <header className="sticky top-0 z-40 border-b border-line bg-surface/90 backdrop-blur">
@@ -23,9 +25,20 @@ export default function Header() {
           {SITE_NAME}
         </Link>
         <nav className="hidden items-center gap-1 lg:flex" aria-label="주 메뉴">
-          {NAV_ITEMS.map((i) => (
-            <NavLink key={i.to} to={i.to} end={i.to === '/'} className={link}>{i.label}</NavLink>
+          <NavLink to="/" end className={link}>홈</NavLink>
+          {GROUPS.map((g) => (
+            <div key={g} className="group relative">
+              <button type="button" className="inline-flex items-center gap-1 rounded-lg px-3 py-2 text-sm font-medium text-muted hover:text-ink">
+                {GROUP_LABELS[g]} <ChevronDown size={14} />
+              </button>
+              <div className="invisible absolute left-0 top-full min-w-44 rounded-xl border border-line bg-surface p-2 opacity-0 transition group-focus-within:visible group-focus-within:opacity-100 group-hover:visible group-hover:opacity-100">
+                {categoriesByGroup(g).map((c) => (
+                  <NavLink key={c.slug} to={`/category/${c.slug}`} className={(s) => `block ${link(s)}`}>{c.name}</NavLink>
+                ))}
+              </div>
+            </div>
           ))}
+          <NavLink to="/guide" className={link}>구매 가이드</NavLink>
         </nav>
         <div className="flex items-center gap-1">
           <Link to="/search" aria-label="검색" className="grid h-11 w-11 place-items-center rounded-lg text-muted hover:bg-bg hover:text-ink">
@@ -47,10 +60,17 @@ export default function Header() {
         </div>
       </div>
       {open && (
-        <nav className="border-t border-line bg-surface px-4 py-2 lg:hidden" aria-label="모바일 메뉴">
-          {NAV_ITEMS.map((i) => (
-            <NavLink key={i.to} to={i.to} end={i.to === '/'} className={(s) => `block py-3 ${link(s)}`}>{i.label}</NavLink>
+        <nav className="max-h-[80vh] overflow-y-auto border-t border-line bg-surface px-4 py-2 lg:hidden" aria-label="모바일 메뉴">
+          <NavLink to="/" end className={(s) => `block py-3 ${link(s)}`}>홈</NavLink>
+          {GROUPS.map((g) => (
+            <div key={g} className="border-t border-line py-2">
+              <p className="px-3 py-1 text-xs font-bold text-muted">{GROUP_LABELS[g]}</p>
+              {categoriesByGroup(g).map((c) => (
+                <NavLink key={c.slug} to={`/category/${c.slug}`} className={(s) => `block py-3 ${link(s)}`}>{c.name}</NavLink>
+              ))}
+            </div>
           ))}
+          <NavLink to="/guide" className={(s) => `block border-t border-line py-3 ${link(s)}`}>구매 가이드</NavLink>
         </nav>
       )}
     </header>

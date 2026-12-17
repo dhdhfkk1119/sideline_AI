@@ -1,4 +1,7 @@
+export type CategoryGroup = 'pc' | 'food'
+
 export interface Category {
+  group: CategoryGroup
   slug: string
   name: string
   description: string

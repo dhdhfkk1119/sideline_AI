@@ -6,7 +6,6 @@ import CompareButton from '../components/product/CompareButton'
 import ProductCard from '../components/product/ProductCard'
 import AffiliateNotice from '../components/common/AffiliateNotice'
 import NotFoundPage from './NotFoundPage'
-import type { ReactNode } from 'react'
 
 function List({ title, items, tone }: { title: string; items: string[]; tone?: string }) {
   if (items.length === 0) return null
@@ -25,7 +24,6 @@ export default function ProductPage() {
   const category = categories.find((c) => c.slug === product.category)
   const related = publishedProducts().filter((p) => p.category === product.category && p.id !== product.id).slice(0, 3)
 
-  const Block = ({ children }: { children: ReactNode }) => <div className="grid gap-4 md:grid-cols-2">{children}</div>
 
   return (
     <article className="pb-24 md:pb-0">
@@ -72,14 +70,14 @@ export default function ProductPage() {
             </dl>
           </section>
         )}
-        <Block>
+        <div className="grid gap-4 md:grid-cols-2">
           <List title="장점" items={product.pros} tone="text-emerald-700" />
           <List title="단점 및 구매 전 고려사항" items={product.cons} tone="text-rose-700" />
-        </Block>
-        <Block>
+        </div>
+        <div className="grid gap-4 md:grid-cols-2">
           <List title="이런 분께 추천" items={product.recommendedFor} />
           <List title="이런 분께는 비추천" items={product.notRecommendedFor} />
-        </Block>
+        </div>
       </div>
 
       {related.length > 0 && (
