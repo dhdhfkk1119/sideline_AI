@@ -12,7 +12,7 @@ export const products: Product[] = [
     specifications: [{ label: '연결 방식', value: '샘플' }],
     affiliateUrl: 'https://example.com/sample-a',
     recommendedFor: ['기능 테스트를 하는 개발자'], notRecommendedFor: ['실제 구매를 원하는 사용자'],
-    publishedAt: '2026-12-01', updatedAt: '2026-12-01', isPublished: true, isSample: true,
+    publishedAt: '2026-12-01', updatedAt: '2026-12-01', isPublished: false, isSample: true,
   },
   {
     id: 'sample-b', slug: 'sample-keyboard-b', name: '샘플 키보드 B', brand: '샘플 브랜드', category: 'keyboard',
@@ -21,7 +21,7 @@ export const products: Product[] = [
     pros: ['샘플 장점'], cons: ['샘플 단점'],
     specifications: [{ label: '연결 방식', value: '샘플' }, { label: '무게', value: '샘플' }],
     recommendedFor: ['기능 테스트를 하는 개발자'], notRecommendedFor: [],
-    publishedAt: '2026-12-05', updatedAt: '2026-12-05', isPublished: true, isSample: true,
+    publishedAt: '2026-12-05', updatedAt: '2026-12-05', isPublished: false, isSample: true,
   },
   {
     id: 'sample-c', slug: 'sample-mouse-c', name: '샘플 마우스 C', brand: '샘플 브랜드', category: 'mouse',
@@ -31,7 +31,7 @@ export const products: Product[] = [
     specifications: [{ label: '연결 방식', value: '샘플' }],
     affiliateUrl: 'https://example.com/sample-c',
     recommendedFor: ['기능 테스트를 하는 개발자'], notRecommendedFor: ['실제 구매를 원하는 사용자'],
-    publishedAt: '2026-12-10', updatedAt: '2026-12-10', isPublished: true, isSample: true,
+    publishedAt: '2026-12-10', updatedAt: '2026-12-10', isPublished: false, isSample: true,
   },
 ]
 
