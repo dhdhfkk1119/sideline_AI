@@ -29,6 +29,7 @@ export function seoPlugin(): Plugin {
   let root = ''
   let outDir = 'dist'
   let base = ''
+  let verifyTags = ''
   return {
     name: 'seo-static-pages',
     apply: 'build',
@@ -38,6 +39,11 @@ export function seoPlugin(): Plugin {
       const env = loadEnv(config.mode, config.root, 'VITE_')
       const vercel = process.env.VERCEL_PROJECT_PRODUCTION_URL
       base = (env.VITE_SITE_URL || (vercel ? `https://${vercel}` : '')).replace(/\/$/, '')
+      // 검색엔진 소유권 확인용 메타 태그 (Vercel 환경변수로 설정)
+      verifyTags = [
+        env.VITE_GOOGLE_SITE_VERIFICATION ? `<meta name="google-site-verification" content="${esc(env.VITE_GOOGLE_SITE_VERIFICATION)}" />` : '',
+        env.VITE_NAVER_SITE_VERIFICATION ? `<meta name="naver-site-verification" content="${esc(env.VITE_NAVER_SITE_VERIFICATION)}" />` : '',
+      ].filter(Boolean).join('\n    ')
       if (!base) {
         base = 'http://localhost:4173'
         console.warn('\n[seo] VITE_SITE_URL 이 없어 임시 주소를 사용합니다. 배포 전에 실제 도메인을 환경변수로 설정하세요.\n')
@@ -121,6 +127,7 @@ export function seoPlugin(): Plugin {
         const title = m.title ? `${m.title} | ${SITE_NAME}` : `${SITE_NAME} - ${TAGLINE}`
         const url = abs(m.path)
         const tags = [
+          verifyTags,
           `<link rel="canonical" href="${esc(url)}" />`,
           m.noindex ? '<meta name="robots" content="noindex, follow" />' : '',
           `<meta property="og:type" content="${m.type ?? 'website'}" />`,
