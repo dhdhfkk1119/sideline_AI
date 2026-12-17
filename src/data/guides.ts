@@ -9,5 +9,6 @@ export const guides: Guide[] = Object.entries(files)
   .map(([p, raw]) => parseGuide(p.split('/').pop()!.replace(/\.md$/, ''), raw))
   .sort((a, b) => b.publishedAt.localeCompare(a.publishedAt))
 
-export const publishedGuides = () => guides.filter((g) => g.isPublished)
+// 개발 서버(npm run dev)에서는 검토를 위해 비공개 초안도 보여준다. 배포 빌드에는 공개 글만 나간다.
+export const publishedGuides = () => guides.filter((g) => g.isPublished || import.meta.env.DEV)
 export const getGuide = (slug: string) => publishedGuides().find((g) => g.slug === slug)

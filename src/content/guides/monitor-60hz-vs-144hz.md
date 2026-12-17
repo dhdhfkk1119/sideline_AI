@@ -1,6 +1,6 @@
 ---
 title: 모니터 주사율 60Hz와 144Hz 차이
-summary: 주사율이 체감에 미치는 영향과 선택 기준
+summary: 모니터 주사율 60Hz와 144Hz 차이를 정리했습니다. 체감 차이, 필요한 PC 사양과 포트, 선택 기준을 확인하세요.
 category: monitor
 publishedAt: 2026-12-17
 updatedAt: 2026-12-17

@@ -1,6 +1,6 @@
 ---
 title: 기계식 키보드 처음 구매할 때 알아야 할 것
-summary: 스위치, 배열, 연결 방식의 기본 개념
+summary: 기계식 키보드 처음 구매 가이드입니다. 스위치 종류, 키 배열, 연결 방식과 구매 전 체크리스트를 정리했습니다.
 category: keyboard
 publishedAt: 2026-12-17
 updatedAt: 2026-12-17

@@ -1,6 +1,6 @@
 ---
-title: 게이밍 키보드 선택 기준
-summary: 스위치, 폴링레이트, 키 구성 확인 포인트
+title: 게이밍 키보드 선택 기준 5가지
+summary: 게이밍 키보드 선택 기준을 정리했습니다. 스위치, 폴링레이트, N키 롤오버, 연결 방식, 배열 선택 방법을 소개합니다.
 category: keyboard
 publishedAt: 2026-12-17
 updatedAt: 2026-12-17
